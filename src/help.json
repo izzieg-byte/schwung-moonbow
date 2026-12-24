@@ -1,0 +1,50 @@
+{
+  "title": "Moonbow",
+  "children": [
+    {
+      "title": "Overview",
+      "lines": [
+        "A guitar string, an",
+        "electronic bow, an",
+        "amp and a speaker.",
+        "One note at a time."
+      ]
+    },
+    {
+      "title": "Playing",
+      "lines": [
+        "Hold a pad, tap one",
+        " up to 4 semitones off:",
+        " hammer-on. Lift it:",
+        " pull-off.",
+        "Further than that",
+        " slides over the frets.",
+        "Lean on the pad:",
+        " louder and brighter."
+      ]
+    },
+    {
+      "title": "Controls",
+      "lines": [
+        "Knob 1: Voice",
+        " 0 flute",
+        " 35 clarinet",
+        " 65 guitar",
+        " 100 violin",
+        "Knob 2: Swell",
+        "Knob 3: Harmonics",
+        " half is the octave",
+        "Knob 4: Pick",
+        " 0 is bow only",
+        "Knob 5: Vibrato Rate",
+        "Knob 6: Vibrato",
+        "Knob 7: Release",
+        "Knob 8: Slide",
+        "In the menu: Tone,",
+        " Grab and Hold.",
+        "Grab at 0 lets notes",
+        " die away"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # A real ARM machine, so the tests run on the same kind of chip as the Move.
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches module.json
+        run: test "${GITHUB_REF_NAME#v}" = "$(jq -r .version src/module.json)"
+
+      - name: Build
+        run: sh scripts/build.sh
+
+      - name: Test
+        run: |
+          python3 -m pip install --quiet numpy scipy
+          python3 dist/moonbow/check.py
+          python3 test/test.py "$PWD/dist/moonbow/dsp.so"
+
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" dist/moonbow-module.tar.gz --title "Moonbow $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Update release.json
+        run: |
+          git fetch origin main
+          git checkout -f -B main origin/main
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/moonbow-module.tar.gz"
+          jq -n --arg v "${GITHUB_REF_NAME#v}" --arg u "$URL" '{version: $v, download_url: $u}' > release.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add release.json
+          git commit -m "Update release.json for $GITHUB_REF_NAME"
+          git push origin main
